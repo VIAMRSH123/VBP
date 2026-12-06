@@ -54,8 +54,10 @@ fixtures, so each item below is a self-contained sitting.
       gets a fresh execution row; a replayed message is de-duplicated by phone (tested instead).
       Exposed and fixed a bug: a dead-lettered run recorded the last completed stage, not the one
       that failed.*
-- [ ] **A6 — `test_enrichment.py`**. Industry/customer-type/category/territory inference, lead score
+- [x] **A6 — `test_enrichment.py`**. Industry/customer-type/category/territory inference, lead score
       within 0–100, deal-size estimate, and that confidence metadata is recorded on the decision.
+      *Done. Not in the code, so not tested: territory inference — `enrichment.py` does not produce
+      one (the orchestrator copies it from the matched rep; see A7).*
 - [ ] **A7 — `test_representative_matching.py`**. Territory + product match, language preference,
       workload as tiebreak, and no-match routing to the Unassigned Queue with a manager notification.
 - [ ] **A8 — `test_auth_rbac.py`**. All five roles (administrator, sales manager, sales
@@ -117,3 +119,4 @@ commit as the work, so the sha isn't known yet — leave it out.
 - 2026-11-06 — A3 — test: cover duplicate detection (phone repeat, fuzzy company, closed leads)
 - 2026-11-16 — A4 — test: cover the lead status engine (every legal/illegal transition, history trail)
 - 2026-11-26 — A5 — test: cover the orchestrator pipeline and fix the stage recorded on dead-lettered runs
+2026-12-06 — A6 — test: cover lead enrichment (keyword classification, score bounds, overrides, decision log)
