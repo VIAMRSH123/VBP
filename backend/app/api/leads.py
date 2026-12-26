@@ -20,7 +20,9 @@ router = APIRouter(prefix="/api/leads", tags=["leads"])
 
 def _ensure_owned_lead(lead: Lead, current: CurrentUser) -> None:
     """Sales reps may only access their own leads — 404 (not 403) to avoid confirming existence."""
-    if current.role == "sales_representative" and lead.representative_id != current.representative_id:
+    if current.role == "sales_representative" and (
+        not current.representative_id or lead.representative_id != current.representative_id
+    ):
         raise HTTPException(status_code=404, detail="Lead not found")
 
 
@@ -38,8 +40,9 @@ def list_leads(
 ):
     query = db.query(Lead).filter(Lead.active_flag == True)  # noqa: E712
 
-    if current.role == "sales_representative" and current.representative_id:
-        query = query.filter(Lead.representative_id == current.representative_id)
+    if current.role == "sales_representative":
+        # An unlinked rep account matches nothing (same "__none__" fail-closed rule as the dashboard).
+        query = query.filter(Lead.representative_id == (current.representative_id or "__none__"))
 
     if status:
         query = query.filter(Lead.status == status)

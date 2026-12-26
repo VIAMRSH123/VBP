@@ -65,10 +65,13 @@ fixtures, so each item below is a self-contained sitting.
       workload bump, governance log and the CSV roster. Not in the code, so not tested: a real
       tiebreak rule — equal scores fall back to insertion order, and the orchestrator always passes
       an empty language, so language only matters when `assign_representative` is called directly.*
-- [ ] **A8 — `test_auth_rbac.py`**. All five roles (administrator, sales manager, sales
+- [x] **A8 — `test_auth_rbac.py`**. All five roles (administrator, sales manager, sales
       representative, executive, read-only auditor) against each router, plus the server-side rep
       scoping in `api/dashboard.py` (`_scoped_rep_id`) — a sales rep must not widen their scope by
       passing `?representative_id=` for someone else.
+      *Done. Exposed and fixed a bug: a rep account with no linked representative saw every lead
+      on `GET /api/leads` and could open unassigned leads, because the scope check was skipped /
+      matched `""` to `""`; it now fails closed like the dashboard's `"__none__"` rule.*
 - [ ] **A9 — `test_reminder_worker.py`**. The 24h / 48h / 72h thresholds, who each step notifies,
       and that an escalation is logged once rather than on every scheduler tick.
 - [ ] **A10 — `test_wasender_parser.py`**. Both `messages.received` and
@@ -126,3 +129,4 @@ commit as the work, so the sha isn't known yet — leave it out.
 - 2026-11-26 — A5 — test: cover the orchestrator pipeline and fix the stage recorded on dead-lettered runs
 2026-12-06 — A6 — test: cover lead enrichment (keyword classification, score bounds, overrides, decision log)
 2026-12-16 — A7 — test: cover representative matching (scoring, ranking, assign threshold, CSV roster)
+2026-12-26 — A8 — test: cover auth and role gates, and fix unlinked reps seeing every lead
